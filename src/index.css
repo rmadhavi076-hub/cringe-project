@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-digital: "VT323", monospace;
+  --font-glitch: "Share Tech Mono", monospace;
+}
+
+body {
+  background-color: #000000;
+  color: #00ffff;
+  font-family: "VT323", monospace;
+  text-transform: uppercase;
+  overflow-x: hidden;
+}
+
+/* Scanlines */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 3px 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Static Noise */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.15;
+  background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
+
+/* Screen Tear */
+.screen-tear {
+  animation: tear 3s infinite;
+}
+
+@keyframes tear {
+  0%, 90% { transform: translate(0, 0) skew(0deg); }
+  91% { transform: translate(-10px, 0) skew(5deg); }
+  92% { transform: translate(10px, 0) skew(-5deg); }
+  93% { transform: translate(-5px, 0) skew(2deg); }
+  94% { transform: translate(0, 0) skew(0deg); }
+  100% { transform: translate(0, 0) skew(0deg); }
+}
+
+/* Glitch Text */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  pointer-events: none;
+}
+
+.glitch-text::before {
+  left: 3px;
+  text-shadow: -2px 0 #ff00ff;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -3px;
+  text-shadow: -2px 0 #00ffff;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim2 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(11px, 9999px, 83px, 0); }
+  20% { clip: rect(61px, 9999px, 14px, 0); }
+  40% { clip: rect(33px, 9999px, 98px, 0); }
+  60% { clip: rect(87px, 9999px, 22px, 0); }
+  80% { clip: rect(4px, 9999px, 76px, 0); }
+  100% { clip: rect(52px, 9999px, 41px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(12px, 9999px, 55px, 0); }
+  40% { clip: rect(88px, 9999px, 33px, 0); }
+  60% { clip: rect(24px, 9999px, 77px, 0); }
+  80% { clip: rect(91px, 9999px, 11px, 0); }
+  100% { clip: rect(43px, 9999px, 66px, 0); }
+}
+
+.neon-border-cyan {
+  border: 2px solid #00ffff;
+  box-shadow: 0 0 10px #00ffff, inset 0 0 10px #00ffff;
+}
+
+.neon-border-fuchsia {
+  border: 2px solid #ff00ff;
+  box-shadow: 0 0 10px #ff00ff, inset 0 0 10px #ff00ff;
+}
+
+.neon-text-cyan {
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+}
+
+.neon-text-fuchsia {
+  color: #ff00ff;
+  text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+}
+
+.neon-bg-cyan {
+  background-color: #00ffff;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+.neon-bg-fuchsia {
+  background-color: #ff00ff;
+  box-shadow: 0 0 15px #ff00ff;
+}
